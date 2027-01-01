@@ -179,6 +179,20 @@
                   </object>
                 </child>
                 <child>
+                  <object class="AdwSpinRow" id="shift_toggle_timeout_ms">
+                    <property name="adjustment">
+                      <object class="GtkAdjustment">
+                        <property name="lower">0.0</property>
+                        <property name="step-increment">50.0</property>
+                        <property name="upper">2000.0</property>
+                        <property name="value">200.0</property>
+                      </object>
+                    </property>
+                    <property name="title" translatable="yes">Shift Toggle Timeout (ms)</property>
+                    <property name="subtitle" translatable="yes">Max press-to-release time for Shift toggle (0 disables the limit)</property>
+                  </object>
+                </child>
+                <child>
                   <object class="AdwComboRow" id="sync_caps_lock">
                     <property name="model">
                       <object class="GtkStringList">

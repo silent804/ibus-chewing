@@ -38,6 +38,7 @@ struct _IbusSetupChewingWindow {
     AdwSpinRow *max_chi_symbol_len;
     AdwSpinRow *default_use_english_mode;
     AdwComboRow *chi_eng_mode_toggle;
+    AdwSpinRow *shift_toggle_timeout_ms;
     AdwComboRow *sync_caps_lock;
     AdwComboRow *default_english_case;
     AdwSpinRow *cand_per_page;
@@ -76,6 +77,7 @@ static void ibus_setup_chewing_window_class_init(IbusSetupChewingWindowClass *kl
     bind_child(max_chi_symbol_len);
     bind_child(default_use_english_mode);
     bind_child(chi_eng_mode_toggle);
+    bind_child(shift_toggle_timeout_ms);
     bind_child(sync_caps_lock);
     bind_child(default_english_case);
     bind_child(cand_per_page);
@@ -209,6 +211,8 @@ static void ibus_setup_chewing_window_init(IbusSetupChewingWindow *self) {
     g_settings_bind_with_mapping(settings, "chi-eng-mode-toggle", self->chi_eng_mode_toggle,
                                  "selected", G_SETTINGS_BIND_DEFAULT, id_get_mapping,
                                  id_set_mapping, chi_eng_mode_toggle_ids, NULL);
+    g_settings_bind(settings, "shift-toggle-timeout-ms", self->shift_toggle_timeout_ms, "value",
+                    G_SETTINGS_BIND_DEFAULT);
     g_settings_bind_with_mapping(settings, "sync-caps-lock", self->sync_caps_lock, "selected",
                                  G_SETTINGS_BIND_DEFAULT, id_get_mapping, id_set_mapping,
                                  sync_caps_lock_ids, NULL);

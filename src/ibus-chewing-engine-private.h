@@ -60,6 +60,7 @@ struct _IBusChewingEngine {
     char *prop_default_english_case;
     gboolean prop_default_use_english_mode;
     char *prop_chi_eng_mode_toggle;
+    guint prop_shift_toggle_timeout_ms;
     gboolean prop_phrase_choice_from_last;
     gboolean prop_space_as_selection;
     char *prop_sync_caps_lock;

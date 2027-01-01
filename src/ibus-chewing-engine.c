@@ -80,6 +80,7 @@ typedef enum {
     PROP_DEFAULT_ENGLISH_CASE,
     PROP_DEFAULT_USE_ENGLISH_MODE,
     PROP_CHI_ENG_MODE_TOGGLE,
+    PROP_SHIFT_TOGGLE_TIMEOUT_MS,
     PROP_PHRASE_CHOICE_FROM_LAST,
     PROP_SPACE_AS_SELECTION,
     PROP_SYNC_CAPS_LOCK,
@@ -208,6 +209,9 @@ static void ibus_chewing_engine_set_property(GObject *object, guint property_id,
         g_free(self->prop_chi_eng_mode_toggle);
         self->prop_chi_eng_mode_toggle = g_value_dup_string(value);
         break;
+    case PROP_SHIFT_TOGGLE_TIMEOUT_MS:
+        self->prop_shift_toggle_timeout_ms = g_value_get_uint(value);
+        break;
     case PROP_PHRASE_CHOICE_FROM_LAST:
         self->prop_phrase_choice_from_last = g_value_get_boolean(value);
         chewing_set_phraseChoiceRearward(ctx, self->prop_phrase_choice_from_last);
@@ -302,6 +306,9 @@ static void ibus_chewing_engine_get_property(GObject *object, guint property_id,
     case PROP_CHI_ENG_MODE_TOGGLE:
         g_value_set_string(value, self->prop_chi_eng_mode_toggle);
         break;
+    case PROP_SHIFT_TOGGLE_TIMEOUT_MS:
+        g_value_set_uint(value, self->prop_shift_toggle_timeout_ms);
+        break;
     case PROP_PHRASE_CHOICE_FROM_LAST:
         g_value_set_boolean(value, self->prop_phrase_choice_from_last);
         break;
@@ -383,6 +390,9 @@ static void ibus_chewing_engine_class_init(IBusChewingEngineClass *klass) {
         g_param_spec_boolean("default-use-english-mode", NULL, NULL, FALSE, G_PARAM_READWRITE);
     obj_properties[PROP_CHI_ENG_MODE_TOGGLE] =
         g_param_spec_string("chi-eng-mode-toggle", NULL, NULL, NULL, G_PARAM_READWRITE);
+    obj_properties[PROP_SHIFT_TOGGLE_TIMEOUT_MS] =
+        g_param_spec_uint("shift-toggle-timeout-ms", NULL, NULL, 0, G_MAXUINT, 200,
+                          G_PARAM_READWRITE);
     obj_properties[PROP_PHRASE_CHOICE_FROM_LAST] =
         g_param_spec_boolean("phrase-choice-from-last", NULL, NULL, TRUE, G_PARAM_READWRITE);
     obj_properties[PROP_SPACE_AS_SELECTION] =
@@ -480,6 +490,7 @@ static void ibus_chewing_engine_init(IBusChewingEngine *self) {
     bind_settings("default-english-case");
     bind_settings("default-use-english-mode");
     bind_settings("chi-eng-mode-toggle");
+    bind_settings("shift-toggle-timeout-ms");
     bind_settings("phrase-choice-from-last");
     bind_settings("space-as-selection");
     bind_settings("sync-caps-lock");
@@ -1087,6 +1098,10 @@ char ibus_chewing_engine_get_chinese_english_toggle_key(IBusChewingEngine *self)
            : g_strcmp0(prop, "shift_r") == 0 ? 'r'
                                              : 'n';
     return 'n';
+}
+
+guint ibus_chewing_engine_get_shift_toggle_timeout_ms(IBusChewingEngine *self) {
+    return self->prop_shift_toggle_timeout_ms;
 }
 
 gboolean ibus_chewing_engine_use_vertical_lookup_table(IBusChewingEngine *self) {

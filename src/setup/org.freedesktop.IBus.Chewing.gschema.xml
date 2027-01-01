@@ -128,6 +128,13 @@
                 Toggle Chinese/Alphanumeric mode with key
             </description>
         </key>
+        <key name="shift-toggle-timeout-ms" type="u">
+            <default>200</default>
+            <summary>Shift Toggle Timeout (ms)</summary>
+            <description>
+                Maximum time in milliseconds between pressing and releasing Shift to toggle Chinese/Alphanumeric mode. Set to 0 to disable the time limit.
+            </description>
+        </key>
         <key name="default-english-case" type="s">
             <choices>
                 <choice value="no default"/>

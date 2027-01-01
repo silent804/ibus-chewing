@@ -55,6 +55,7 @@ gboolean ibus_chewing_engine_process_key_event(IBusEngine *self, guint key_sym, 
 
 char ibus_chewing_engine_get_default_english_case(IBusChewingEngine *self);
 char ibus_chewing_engine_get_chinese_english_toggle_key(IBusChewingEngine *self);
+guint ibus_chewing_engine_get_shift_toggle_timeout_ms(IBusChewingEngine *self);
 gboolean ibus_chewing_engine_use_vertical_lookup_table(IBusChewingEngine *self);
 gboolean ibus_chewing_engine_use_system_layout(IBusChewingEngine *self);
 void ibus_chewing_engine_notify_chinese_english_mode_change(IBusChewingEngine *self);

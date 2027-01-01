@@ -378,9 +378,10 @@ EventResponse self_handle_shift_left(IBusChewingPreEdit *self, KSym kSym,
         return EVENT_RESPONSE_IGNORE;
     }
 
-    /* Ignore the Shift key if hold more than 100 ms */
+    /* Ignore the Shift key if held longer than configured timeout (0 = disabled) */
+    guint timeoutMs = ibus_chewing_engine_get_shift_toggle_timeout_ms(engine);
     gint64 currTs = g_get_monotonic_time();
-    if (currTs - self->keyLastTs > 200 * G_TIME_SPAN_MILLISECOND) {
+    if (timeoutMs > 0 && currTs - self->keyLastTs > (gint64)timeoutMs * G_TIME_SPAN_MILLISECOND) {
         return EVENT_RESPONSE_IGNORE;
     }
 
@@ -412,9 +413,10 @@ EventResponse self_handle_shift_right(IBusChewingPreEdit *self, KSym kSym,
         return EVENT_RESPONSE_IGNORE;
     }
 
-    /* Ignore the Shift key if hold more than 100 ms */
+    /* Ignore the Shift key if held longer than configured timeout (0 = disabled) */
+    guint timeoutMs = ibus_chewing_engine_get_shift_toggle_timeout_ms(engine);
     gint64 currTs = g_get_monotonic_time();
-    if (currTs - self->keyLastTs > 200 * G_TIME_SPAN_MILLISECOND) {
+    if (timeoutMs > 0 && currTs - self->keyLastTs > (gint64)timeoutMs * G_TIME_SPAN_MILLISECOND) {
         return EVENT_RESPONSE_IGNORE;
     }
 
